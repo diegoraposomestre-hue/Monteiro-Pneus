@@ -1,0 +1,112 @@
+# Monteiro Pneus — Site + notificações no telemóvel
+
+Este projeto tem duas partes:
+
+| Pasta | O que é |
+|---|---|
+| `site/` | O site da oficina (serviços, frotas, sobre nós, formulário de pedido, contactos, mapa). HTML/CSS/JS simples, sem nada para instalar. |
+| `notificacoes/` | Um pequeno serviço (Cloudflare Worker, gratuito) que envia **notificações para o telemóvel via Telegram** sempre que chega um pedido pelo site **ou um email**, com um resumo e os botões **✅ Aceitar serviço** / **❌ Recusar**. |
+
+## Como funciona
+
+```
+Cliente preenche o formulário ─┐
+                               ├─► Serviço de notificações ─► 📱 Telegram (resumo + botões)
+Cliente envia email ───────────┘         │                         │
+  (também reencaminhado para a           │          carrega em "✅ Aceitar serviço"
+   caixa de email normal)                │                         │
+                                         ◄─────────────────────────┘
+                                         ├─► mensagem atualizada em todos os telemóveis
+                                         │   ("✅ ACEITE por Rui · 19/12 10:42")
+                                         └─► (opcional) email automático ao cliente
+                                             "Recebemos o seu pedido, vamos ligar..."
+```
+
+Porquê o Telegram? É gratuito, funciona em Android e iPhone, permite botões nas notificações e
+vários funcionários podem receber os mesmos pedidos (quando um aceita, todos veem).
+
+---
+
+## 1. Personalizar o site
+
+Em `site/index.html`, substituir os dados de exemplo:
+
+- `900 000 000` / `+351900000000` → telemóvel real (aparece em vários sítios, usar "Procurar e substituir")
+- `200 000 000` / `+351200000000` → telefone fixo
+- `geral@monteiropneus.pt` → email real (também em `site/script.js`)
+- `Rua Exemplo, n.º 0 · 0000-000 Localidade` → morada
+- Horário, NIF, link do WhatsApp (`wa.me/351...`)
+- Mapa: no Google Maps procurar a oficina → **Partilhar → Incorporar um mapa** → copiar o `src="..."` para o `<iframe>`
+
+Para ver o site basta abrir `site/index.html` no browser.
+
+**Publicar o site (grátis):** Cloudflare Pages, Netlify ou GitHub Pages — basta enviar a pasta `site/`.
+Enquanto o serviço de notificações não estiver configurado, o formulário abre o programa de email do cliente.
+
+## 2. Criar o bot do Telegram (5 min)
+
+1. Instalar o Telegram no telemóvel.
+2. Falar com **@BotFather** → `/newbot` → dar um nome (ex.: "Monteiro Pneus Pedidos").
+3. Guardar o **token** que ele devolve (algo como `123456:ABC-...`).
+
+## 3. Publicar o serviço de notificações
+
+Precisa de uma conta gratuita em [cloudflare.com](https://dash.cloudflare.com) e do Node.js instalado.
+
+```bash
+cd notificacoes
+npm install
+npx wrangler login
+
+# Base de dados para guardar os pedidos (copiar o "id" para o wrangler.toml)
+npx wrangler kv namespace create PEDIDOS
+
+# Segredos
+npx wrangler secret put TELEGRAM_BOT_TOKEN        # colar o token do BotFather
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET   # inventar uma palavra-passe longa (só letras/números)
+
+npx wrangler deploy
+```
+
+O `deploy` mostra o endereço do serviço, ex.: `https://monteiro-notificacoes.SEU-NOME.workers.dev`.
+
+4. Ligar o bot ao serviço — abrir no browser:
+   `https://monteiro-notificacoes.SEU-NOME.workers.dev/configurar-telegram?chave=A_SUA_PALAVRA_PASSE`
+   (deve aparecer `"ok": true`).
+5. No Telegram, cada pessoa que deve receber pedidos abre o bot e envia `/id`. O bot responde com um número.
+6. Colocar esses números em `TELEGRAM_CHAT_IDS` no `wrangler.toml` (separados por vírgula) e voltar a fazer `npx wrangler deploy`.
+   - Dica: também pode criar um **grupo** do Telegram com a equipa, adicionar o bot e enviar `/id` no grupo.
+7. Em `site/script.js` preencher `ENDPOINT_PEDIDOS` com `https://monteiro-notificacoes.SEU-NOME.workers.dev/api/pedido`
+   e em `wrangler.toml` pôr o endereço do site em `SITE_URL`.
+
+Pronto: os pedidos do site já chegam ao telemóvel. 🎉
+
+## 4. (Opcional) Notificação também para os emails recebidos
+
+Requer que o domínio do site (ex.: `monteiropneus.pt`) esteja na Cloudflare.
+
+1. Cloudflare → domínio → **Email → Email Routing** → ativar.
+2. Em **Destination addresses**, adicionar e verificar a caixa de email normal (ex.: Gmail da oficina).
+3. Em `wrangler.toml`, pôr essa caixa em `REENCAMINHAR_PARA` e fazer `npx wrangler deploy`.
+4. Em **Routing rules**, criar a regra `geral@monteiropneus.pt` → **Send to a Worker** → `monteiro-notificacoes`.
+
+Cada email recebido é reencaminhado para a caixa normal (nada se perde) **e** chega uma notificação com
+remetente, assunto e um resumo do texto (sem citações antigas nem assinatura). Newsletters e emails automáticos
+são só reencaminhados, sem notificação.
+
+## 5. (Opcional) Resposta automática ao cliente ao carregar em "Aceitar"
+
+1. Criar conta grátis em [resend.com](https://resend.com) e verificar o domínio.
+2. `npx wrangler secret put RESEND_API_KEY`
+3. Em `wrangler.toml`: `EMAIL_REMETENTE = "Monteiro Pneus <geral@monteiropneus.pt>"` e `TELEFONE_OFICINA`.
+4. (Opcional) `EMAIL_OFICINA` para receber também por email cada pedido feito no site.
+
+Quando se carrega em **✅ Aceitar**, o cliente recebe: *"Recebemos o seu pedido e temos todo o gosto em tratar dele.
+Vamos entrar em contacto consigo em breve para combinar o dia e a hora."* Em **❌ Recusar** recebe uma mensagem educada.
+Os textos estão na função `responderCliente` em `notificacoes/src/index.js`.
+
+## Testes
+
+```bash
+cd notificacoes && npm test
+```

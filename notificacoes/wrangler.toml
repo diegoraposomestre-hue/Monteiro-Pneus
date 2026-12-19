@@ -1,0 +1,28 @@
+name = "monteiro-notificacoes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Base de dados simples onde ficam guardados os pedidos (para os botões funcionarem).
+# Criar com:  npx wrangler kv namespace create PEDIDOS   e colar aqui o id devolvido.
+[[kv_namespaces]]
+binding = "PEDIDOS"
+id = "COLAR_AQUI_O_ID_DO_KV"
+
+[vars]
+# Endereço do site (para só o site poder enviar pedidos). Ex.: "https://monteiropneus.pt"
+SITE_URL = "*"
+# IDs das conversas do Telegram que recebem os pedidos, separados por vírgula.
+# Para descobrir: enviar /id ao bot depois de configurado.
+TELEGRAM_CHAT_IDS = ""
+# (Opcional) Caixa de email normal para onde reencaminhar os emails recebidos.
+REENCAMINHAR_PARA = ""
+# (Opcional) Também receber os pedidos do site por email.
+EMAIL_OFICINA = ""
+# (Opcional) Remetente das respostas automáticas (domínio verificado no Resend).
+EMAIL_REMETENTE = ""
+TELEFONE_OFICINA = "900 000 000"
+
+# Segredos (NÃO escrever aqui — definir com `npx wrangler secret put NOME`):
+#   TELEGRAM_BOT_TOKEN       token dado pelo @BotFather
+#   TELEGRAM_WEBHOOK_SECRET  uma palavra-passe longa inventada por si
+#   RESEND_API_KEY           (opcional) chave do resend.com para responder aos clientes
