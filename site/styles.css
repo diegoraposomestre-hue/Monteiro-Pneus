@@ -231,3 +231,9 @@ address { font-style: normal; }
   .hero__facts { gap: 1rem; }
   .hero__facts li:nth-child(n+2) { display: none; }
 }
+
+/* Modo app (ecrã inteiro): respeitar o relógio/entalhe e a barra de gestos */
+.topbar { padding-top: env(safe-area-inset-top, 0px); }
+.hero { min-height: calc(100svh - 104px - env(safe-area-inset-top, 0px)); }
+.call-fab { right: calc(1rem + env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+.footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
