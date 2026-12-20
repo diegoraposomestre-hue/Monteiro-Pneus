@@ -175,3 +175,18 @@ address { font-style: normal; }
   .topbar__inner span { display: none; }
   .topbar__inner { justify-content: center; }
 }
+
+/* Fotos e avaliação */
+.about__side { display: grid; gap: 1rem; }
+.photo { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--bg-alt); }
+.photo img { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: 30% 40%; }
+.photo figcaption { padding: .7rem 1rem; font-size: .85rem; color: var(--muted); }
+.rating { display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; }
+.rating:hover { border-color: var(--accent); }
+.rating__stars { color: var(--accent); letter-spacing: .05em; }
+.card--highlight { border-color: var(--accent); background: #fffbef; }
+.card--highlight a { color: var(--ink); font-weight: 700; }
+.cards { grid-template-columns: repeat(3, 1fr); }
+.contact__list li.contact__hours { grid-column: 1 / -1; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }

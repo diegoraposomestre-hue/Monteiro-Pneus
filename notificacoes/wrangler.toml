@@ -20,7 +20,7 @@ REENCAMINHAR_PARA = ""
 EMAIL_OFICINA = ""
 # (Opcional) Remetente das respostas automáticas (domínio verificado no Resend).
 EMAIL_REMETENTE = ""
-TELEFONE_OFICINA = "900 000 000"
+TELEFONE_OFICINA = "916 379 324"
 
 # Segredos (NÃO escrever aqui — definir com `npx wrangler secret put NOME`):
 #   TELEGRAM_BOT_TOKEN       token dado pelo @BotFather

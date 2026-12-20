@@ -82,7 +82,7 @@ form.addEventListener("submit", async (e) => {
     setStatus("Pedido enviado! Entraremos em contacto muito em breve.", "ok");
   } catch (err) {
     console.error(err);
-    setStatus("Não foi possível enviar. Por favor ligue-nos para 900 000 000.", "err");
+    setStatus("Não foi possível enviar. Por favor ligue-nos para 916 379 324.", "err");
   } finally {
     button.disabled = false;
     button.textContent = "Enviar pedido";

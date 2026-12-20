@@ -29,14 +29,17 @@ vários funcionários podem receber os mesmos pedidos (quando um aceita, todos v
 
 ## 1. Personalizar o site
 
-Em `site/index.html`, substituir os dados de exemplo:
+Já preenchido com os dados do Google Maps: telemóvel **916 379 324**, morada **Estr. São Paulo, 2680-029 Loures**,
+serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`site/img/oficina-entrada.jpg`).
 
-- `900 000 000` / `+351900000000` → telemóvel real (aparece em vários sítios, usar "Procurar e substituir")
-- `200 000 000` / `+351200000000` → telefone fixo
-- `geral@monteiropneus.pt` → email real (também em `site/script.js`)
-- `Rua Exemplo, n.º 0 · 0000-000 Localidade` → morada
-- Horário, NIF, link do WhatsApp (`wa.me/351...`)
-- Mapa: no Google Maps procurar a oficina → **Partilhar → Incorporar um mapa** → copiar o `src="..."` para o `<iframe>`
+Ainda por confirmar em `site/index.html`:
+
+- Hora de fecho (está 9h00–18h00) e se abre ao sábado
+- Email (`geral@monteiropneus.pt` é um exemplo — também em `site/script.js`)
+- Se o 916 379 324 tem WhatsApp, e o NIF no rodapé
+- Telefone fixo, se existir
+
+**Mais fotos:** pôr os ficheiros em `site/img/` e trocar/acrescentar o `<img src="img/...">` na secção "Sobre nós".
 
 Para ver o site basta abrir `site/index.html` no browser.
 
