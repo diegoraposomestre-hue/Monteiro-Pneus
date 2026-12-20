@@ -32,14 +32,15 @@ vários funcionários podem receber os mesmos pedidos (quando um aceita, todos v
 Já preenchido com os dados do Google Maps: telemóvel **916 379 324**, morada **Estr. São Paulo, 2680-029 Loures**,
 serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`docs/img/oficina-entrada.jpg`).
 
-Ainda por confirmar (nos ficheiros `.html` de `docs/`):
+Só se escreveu o que é certo. **Por confirmar com a oficina** (nos ficheiros `.html` de `docs/`):
 
-- Hora de fecho (está 9h00–18h00) e se abre ao sábado
-- Email (`geral@monteiropneus.pt` é um exemplo — também em `docs/script.js`)
-- Se o 916 379 324 tem WhatsApp, e o NIF no rodapé
-- Telefone fixo, se existir
+- Hora de fecho (está 9h00–18h00) e se abrem ao sábado
+- Se o 916 379 324 tem WhatsApp (o formulário usa-o enquanto não houver o serviço de notificações)
+- Lista de serviços e de veículos atendidos
+- Email e NIF da empresa (não aparecem no site: acrescentar em `contactos.html` e no rodapé quando existirem)
+- Texto da `privacidade.html`: pedir a uma pessoa responsável que o reveja
 
-**Mais fotos:** pôr os ficheiros em `docs/img/` e trocar/acrescentar o `<img src="img/...">` na página `sobre.html`.
+**Mais fotos:** pôr os ficheiros em `docs/img/` e trocar/acrescentar o `<img src="img/...">` nas páginas `index.html` e `sobre.html`.
 
 Para ver o site basta abrir `docs/index.html` no browser.
 
