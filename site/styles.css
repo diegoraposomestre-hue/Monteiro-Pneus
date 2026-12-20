@@ -218,3 +218,16 @@ address { font-style: normal; }
 @media (max-width: 900px) { .nav a[aria-current="page"]:not(.btn) { box-shadow: none; } }
 .section--dark h1 { color: #fff; }
 .footer { border-top: 1px solid #2c3036; }
+
+/* Entrada em ecrã inteiro: topo (36px) + menu (68px) + entrada = altura do ecrã */
+.hero { min-height: calc(100vh - 104px); min-height: calc(100svh - 104px); display: grid; align-items: center; }
+.hero__inner { width: min(1140px, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(2rem, 6vh, 5rem); }
+@media (max-width: 900px) {
+  .hero { align-items: center; }
+  .hero__inner { padding-block: 1.5rem 5rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero .lead { font-size: 1rem; }
+  .hero__cta { margin: 1.2rem 0 1.4rem; }
+  .hero__facts { gap: 1rem; }
+  .hero__facts li:nth-child(n+2) { display: none; }
+}
