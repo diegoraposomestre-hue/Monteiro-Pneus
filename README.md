@@ -4,7 +4,7 @@ Este projeto tem duas partes:
 
 | Pasta | O que é |
 |---|---|
-| `site/` | O site da oficina (serviços, frotas, sobre nós, formulário de pedido, contactos, mapa). HTML/CSS/JS simples, sem nada para instalar. |
+| `site/` | O site da oficina, em várias páginas: `index.html` (início), `servicos.html`, `frotas.html`, `sobre.html`, `pedido.html` (formulário) e `contactos.html` (com mapa). HTML/CSS/JS simples, sem nada para instalar. |
 | `notificacoes/` | Um pequeno serviço (Cloudflare Worker, gratuito) que envia **notificações para o telemóvel via Telegram** sempre que chega um pedido pelo site **ou um email**, com um resumo e os botões **✅ Aceitar serviço** / **❌ Recusar**. |
 
 ## Como funciona
@@ -32,16 +32,18 @@ vários funcionários podem receber os mesmos pedidos (quando um aceita, todos v
 Já preenchido com os dados do Google Maps: telemóvel **916 379 324**, morada **Estr. São Paulo, 2680-029 Loures**,
 serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`site/img/oficina-entrada.jpg`).
 
-Ainda por confirmar em `site/index.html`:
+Ainda por confirmar (nos ficheiros `.html` de `site/`):
 
 - Hora de fecho (está 9h00–18h00) e se abre ao sábado
 - Email (`geral@monteiropneus.pt` é um exemplo — também em `site/script.js`)
 - Se o 916 379 324 tem WhatsApp, e o NIF no rodapé
 - Telefone fixo, se existir
 
-**Mais fotos:** pôr os ficheiros em `site/img/` e trocar/acrescentar o `<img src="img/...">` na secção "Sobre nós".
+**Mais fotos:** pôr os ficheiros em `site/img/` e trocar/acrescentar o `<img src="img/...">` na página `sobre.html`.
 
 Para ver o site basta abrir `site/index.html` no browser.
+
+> O cabeçalho (menu) e o rodapé repetem-se em cada página. Se mudar o telemóvel ou a morada, use "Procurar e substituir" em todos os ficheiros `.html` da pasta `site/`.
 
 **Publicar o site (grátis):** Cloudflare Pages, Netlify ou GitHub Pages — basta enviar a pasta `site/`.
 Enquanto o serviço de notificações não estiver configurado, o formulário abre o programa de email do cliente.

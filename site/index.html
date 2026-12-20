@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monteiro Pneus — Pneus e Mecânica para Camiões e Autocarros</title>
-  <meta name="description" content="Oficina em Loures especializada em pesados: montagem e reparação de pneus de camião e autocarro, alinhamento de direção, equilibragem, travões, suspensão e manutenção. Peça já o seu serviço.">
+  <meta name="description" content="Oficina em Loures especializada em pesados: montagem e reparação de pneus de camião e autocarro, alinhamento de direção, equilibragem, travões, suspensão e assistência 24 horas.">
   <meta name="theme-color" content="#16181c">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Barra superior -->
   <div class="topbar">
     <div class="container topbar__inner">
       <span>Estr. São Paulo, Loures · Seg–Sex 9h00–18h00</span>
@@ -19,10 +18,9 @@
     </div>
   </div>
 
-  <!-- Cabeçalho -->
   <header class="header" id="topo">
     <div class="container header__inner">
-      <a href="#topo" class="logo" aria-label="Monteiro Pneus — início">
+      <a href="index.html" class="logo" aria-label="Monteiro Pneus — início">
         <img src="img/favicon.svg" alt="" width="40" height="40">
         <span class="logo__text">Monteiro<span>Pneus</span></span>
       </a>
@@ -30,17 +28,17 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav" id="menu">
-        <a href="#servicos">Serviços</a>
-        <a href="#frotas">Frotas</a>
-        <a href="#sobre">Sobre nós</a>
-        <a href="#contactos">Contactos</a>
-        <a href="#pedido" class="btn btn--primary btn--sm">Pedir serviço</a>
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="frotas.html">Frotas</a>
+        <a href="sobre.html">Sobre nós</a>
+        <a href="contactos.html">Contactos</a>
+        <a href="pedido.html" class="btn btn--primary btn--sm">Pedir serviço</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
@@ -48,7 +46,7 @@
           <h1>Pneus e mecânica para <span class="hl">camiões e autocarros</span></h1>
           <p class="lead">Montagem, reparação e alinhamento feitos por quem trabalha só com pesados. Despachamos rápido para o seu veículo voltar à estrada no mesmo dia.</p>
           <div class="hero__cta">
-            <a href="#pedido" class="btn btn--primary">Pedir serviço</a>
+            <a href="pedido.html" class="btn btn--primary">Pedir serviço</a>
             <a href="tel:+351916379324" class="btn btn--ghost">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
               Ligar agora
@@ -75,224 +73,65 @@
       </div>
     </section>
 
-    <!-- Serviços -->
-    <section class="section" id="servicos">
+    <section class="section">
       <div class="container">
         <header class="section__head">
           <p class="eyebrow">O que fazemos</p>
-          <h2>Serviços</h2>
-          <p>Tudo o que o seu pesado precisa para andar direito, travar bem e gastar menos pneu.</p>
+          <h2>Tudo para o seu pesado andar direito</h2>
         </header>
-
-        <div class="cards">
-          <article class="card card--highlight">
+        <div class="cards cards--home">
+          <a class="card card--link card--highlight" href="servicos.html">
             <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
             <h3>Assistência 24 horas</h3>
-            <p>Furo ou avaria na estrada? Ligue a qualquer hora para o <a href="tel:+351916379324">916 379 324</a> e vamos ter consigo.</p>
-          </article>
-          <article class="card">
+            <p>Furo ou avaria na estrada? Ligamos-lhe e vamos ter consigo.</p>
+          </a>
+          <a class="card card--link" href="servicos.html">
             <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
             <h3>Pneus novos e montagem</h3>
-            <p>Venda e montagem de pneus para camião, autocarro, trator e reboque. Trabalhamos com as principais marcas e com opções económicas.</p>
-          </article>
-          <article class="card">
+            <p>Camião, autocarro, trator e reboque.</p>
+          </a>
+          <a class="card card--link" href="servicos.html">
             <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
             <h3>Alinhamento de direção</h3>
-            <p>Alinhamento de eixos com equipamento próprio para pesados. Menos desgaste irregular, menos consumo e direção estável.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><path d="M12 5v14"/></svg></div>
-            <h3>Equilibragem e rotação</h3>
-            <p>Equilibragem de rodas e rotação de pneus entre eixos para eliminar vibrações e fazer os pneus durarem mais.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
-            <h3>Reparação de furos</h3>
-            <p>Reparação de furos e cortes, vulcanização e verificação da carcaça. Dizemos com franqueza quando compensa reparar.</p>
-          </article>
-          <article class="card">
+            <p>Menos desgaste, menos consumo.</p>
+          </a>
+          <a class="card card--link" href="servicos.html">
             <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-            <h3>Travões</h3>
-            <p>Substituição de pastilhas, maxilas, discos e tambores. Verificação do sistema pneumático.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg></div>
-            <h3>Suspensão e direção</h3>
-            <p>Amortecedores, molas, foles de ar, rótulas e terminais de direção.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
-            <h3>Óleo e filtros</h3>
-            <p>Mudança de óleo do motor, filtros de óleo, ar e combustível. Manutenção periódica sem complicações.</p>
-          </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h3M15.5 11.5v3M14 13h3"/></svg></div>
-            <h3>Baterias e iluminação</h3>
-            <p>Teste e substituição de baterias, lâmpadas e farolins para passar na inspeção sem surpresas.</p>
-          </article>
+            <h3>Travões e suspensão</h3>
+            <p>Pastilhas, discos, amortecedores e mais.</p>
+          </a>
         </div>
-
-        <p class="note">Não encontra o que precisa? <a href="#pedido">Descreva o problema</a> e dizemos se conseguimos ajudar.</p>
+        <p class="note"><a href="servicos.html">Ver todos os serviços →</a></p>
       </div>
     </section>
 
-    <!-- Frotas -->
-    <section class="section section--dark" id="frotas">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Empresas e transportadoras</p>
-          <h2>Tem uma frota? Tratamos dela.</h2>
-          <p>Trabalhamos com transportadoras, empresas de autocarros e operadores logísticos. Organizamos a manutenção dos seus veículos para que pare o mínimo possível.</p>
-          <ul class="checks">
-            <li>Marcação prioritária para clientes de frota</li>
-            <li>Histórico de pneus e serviços por matrícula</li>
-            <li>Faturação mensal agregada</li>
-            <li>Orçamento antes de qualquer trabalho</li>
-          </ul>
-          <a href="#pedido" class="btn btn--primary">Falar connosco</a>
-        </div>
-        <div class="steps">
-          <div class="step"><span>1</span><div><h3>Faz o pedido</h3><p>Pelo site, telefone ou email. Diga-nos a matrícula e o problema.</p></div></div>
-          <div class="step"><span>2</span><div><h3>Confirmamos</h3><p>Respondemos rapidamente com a hora e o orçamento.</p></div></div>
-          <div class="step"><span>3</span><div><h3>Volta à estrada</h3><p>Trabalho feito, explicado e faturado. Sem surpresas.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sobre -->
-    <section class="section" id="sobre">
-      <div class="container split">
+    <section class="section section--alt">
+      <div class="container split split--center">
+        <figure class="photo">
+          <img src="img/oficina-entrada.jpg" alt="Entrada da oficina Monteiro Pneus, com a placa à beira da Estrada de São Paulo, em Loures" width="445" height="470" loading="lazy">
+        </figure>
         <div>
           <p class="eyebrow">Sobre nós</p>
           <h2>Uma oficina feita para pesados</h2>
-          <p>A Monteiro Pneus é uma oficina em Loures dedicada a camiões, autocarros e reboques. Temos espaço e equipamento para receber veículos pesados e uma equipa que conhece bem o dia a dia de quem vive na estrada.</p>
-          <p>Preferimos explicar o que está mal e o que pode esperar, para que decida com conhecimento. Os nossos clientes dão-nos <strong>5,0 estrelas no Google</strong>.</p>
+          <p>Estamos em Loures, na Estrada de São Paulo, e trabalhamos só com camiões, autocarros e reboques. Explicamos o que está mal, damos orçamento e só fazemos o que é preciso.</p>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Monteiro+Pneus+Estr.+S%C3%A3o+Paulo+2680-029+Loures" target="_blank" rel="noopener" class="rating">
             <span class="rating__stars" aria-hidden="true">★★★★★</span>
             <span><strong>5,0</strong> · 10 opiniões no Google →</span>
           </a>
-        </div>
-        <div class="about__side">
-          <figure class="photo">
-            <img src="img/oficina-entrada.jpg" alt="Entrada da oficina Monteiro Pneus, com a placa à beira da Estrada de São Paulo, em Loures" width="445" height="470" loading="lazy">
-            <figcaption>A entrada da oficina, na Estrada de São Paulo, em Loures.</figcaption>
-          </figure>
-        <ul class="values">
-          <li><strong>Rapidez</strong><span>Sabemos que um pesado parado custa dinheiro.</span></li>
-          <li><strong>Honestidade</strong><span>Orçamento claro e só fazemos o que é preciso.</span></li>
-          <li><strong>Experiência</strong><span>Trabalhamos só com pesados.</span></li>
-        </ul>
+          <p class="note"><a href="sobre.html">Conhecer a oficina →</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Pedido de serviço -->
-    <section class="section section--alt" id="pedido">
-      <div class="container split split--form">
+    <section class="cta">
+      <div class="container cta__inner">
         <div>
-          <p class="eyebrow">Pedido de serviço</p>
-          <h2>Peça o seu serviço</h2>
-          <p>Preencha o formulário e recebemos o pedido de imediato no telemóvel. Respondemos o mais rápido possível, normalmente no próprio dia.</p>
-          <p>Prefere falar? Ligue para <a href="tel:+351916379324"><strong>916 379 324</strong></a>.</p>
+          <h2>Precisa de um serviço?</h2>
+          <p>Peça online e respondemos o mais rápido possível, ou ligue-nos a qualquer hora.</p>
         </div>
-
-        <form class="form" id="form-pedido" novalidate>
-          <div class="form__row">
-            <label>Nome *<input name="nome" required autocomplete="name" maxlength="100"></label>
-            <label>Empresa<input name="empresa" autocomplete="organization" maxlength="100"></label>
-          </div>
-          <div class="form__row">
-            <label>Telemóvel *<input name="telefone" type="tel" required autocomplete="tel" maxlength="30" placeholder="9xx xxx xxx"></label>
-            <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
-          </div>
-          <div class="form__row">
-            <label>Tipo de veículo *
-              <select name="veiculo" required>
-                <option value="">Escolher…</option>
-                <option>Camião</option>
-                <option>Trator / cabeça</option>
-                <option>Reboque / semirreboque</option>
-                <option>Autocarro</option>
-                <option>Carrinha / comercial</option>
-                <option>Outro</option>
-              </select>
-            </label>
-            <label>Matrícula<input name="matricula" maxlength="15" placeholder="AA-00-AA"></label>
-          </div>
-          <div class="form__row">
-            <label>Serviço *
-              <select name="servico" required>
-                <option value="">Escolher…</option>
-                <option>Pneus novos / montagem</option>
-                <option>Reparação de furo</option>
-                <option>Alinhamento de direção</option>
-                <option>Equilibragem / rotação de pneus</option>
-                <option>Assistência / avaria na estrada</option>
-                <option>Travões</option>
-                <option>Suspensão / direção</option>
-                <option>Óleo e filtros</option>
-                <option>Baterias / iluminação</option>
-                <option>Outro / não sei</option>
-              </select>
-            </label>
-            <label>Data preferida<input name="data" type="date"></label>
-          </div>
-          <label>Descrição do problema *
-            <textarea name="mensagem" required rows="4" maxlength="2000" placeholder="Ex.: pneu dianteiro esquerdo com desgaste irregular, precisa de alinhamento."></textarea>
-          </label>
-          <!-- Armadilha anti-spam: fica escondido para pessoas -->
-          <label class="hp" aria-hidden="true">Não preencher<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="form__consent">
-            <input type="checkbox" name="consentimento" required>
-            <span>Aceito que os meus dados sejam usados para responder a este pedido. *</span>
-          </label>
-          <button type="submit" class="btn btn--primary btn--block">Enviar pedido</button>
-          <p class="form__status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- Contactos -->
-    <section class="section" id="contactos">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow">Onde estamos</p>
-          <h2>Contactos</h2>
-        </header>
-        <div class="contact">
-          <ul class="contact__list">
-            <li>
-              <span class="contact__label">Telemóvel · Assistência 24h</span>
-              <a href="tel:+351916379324">916 379 324</a>
-              <small>chamada para a rede móvel nacional</small>
-            </li>
-            <li>
-              <span class="contact__label">WhatsApp</span>
-              <a href="https://wa.me/351916379324" target="_blank" rel="noopener">Enviar mensagem</a>
-            </li>
-            <li>
-              <span class="contact__label">Email</span>
-              <a href="mailto:geral@monteiropneus.pt">geral@monteiropneus.pt</a>
-            </li>
-            <li>
-              <span class="contact__label">Morada</span>
-              <address>Estr. São Paulo<br>2680-029 Loures</address>
-              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Monteiro+Pneus+Estr.+S%C3%A3o+Paulo+2680-029+Loures" target="_blank" rel="noopener">Como chegar →</a>
-            </li>
-            <li class="contact__hours">
-              <span class="contact__label">Horário</span>
-              <table class="hours">
-                <tr><td>Segunda a sexta</td><td>9h00 – 18h00</td></tr>
-                <tr><td>Sábado, domingo e feriados</td><td>Encerrado</td></tr>
-                <tr><td>Assistência na estrada</td><td>24 horas</td></tr>
-              </table>
-            </li>
-          </ul>
-          <div class="contact__map">
-            <iframe title="Mapa com a localização da oficina"
-              src="https://www.google.com/maps?q=Monteiro+Pneus,+Estr.+S%C3%A3o+Paulo,+2680-029+Loures&amp;output=embed"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
+        <div class="cta__btns">
+          <a href="pedido.html" class="btn btn--dark">Pedir serviço</a>
+          <a href="tel:+351916379324" class="btn btn--outline-dark">Ligar 916 379 324</a>
         </div>
       </div>
     </section>
@@ -301,17 +140,18 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div>
-        <a href="#topo" class="logo logo--footer">
+        <a href="index.html" class="logo logo--footer">
           <img src="img/favicon.svg" alt="" width="32" height="32">
           <span class="logo__text">Monteiro<span>Pneus</span></span>
         </a>
         <p>Pneus e mecânica para camiões e autocarros.<br>Estr. São Paulo, 2680-029 Loures</p>
       </div>
       <div class="footer__links">
-        <a href="#servicos">Serviços</a>
-        <a href="#frotas">Frotas</a>
-        <a href="#pedido">Pedir serviço</a>
-        <a href="#contactos">Contactos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="frotas.html">Frotas</a>
+        <a href="sobre.html">Sobre nós</a>
+        <a href="pedido.html">Pedir serviço</a>
+        <a href="contactos.html">Contactos</a>
         <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
       </div>
       <p class="footer__legal">© <span id="ano"></span> Monteiro Pneus · NIF 000 000 000</p>

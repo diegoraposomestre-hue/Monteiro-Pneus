@@ -3,12 +3,13 @@
 // "https://monteiro-notificacoes.SEU-NOME.workers.dev/api/pedido"
 const ENDPOINT_PEDIDOS = "";
 
-document.getElementById("ano").textContent = new Date().getFullYear();
+const ano = document.getElementById("ano");
+if (ano) ano.textContent = new Date().getFullYear();
 
 // Menu móvel
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("menu");
-toggle.addEventListener("click", () => {
+if (toggle) toggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
 });
@@ -25,6 +26,7 @@ if (dataInput) dataInput.min = new Date().toISOString().slice(0, 10);
 
 // Formulário de pedido
 const form = document.getElementById("form-pedido");
+if (form) {
 const status = form.querySelector(".form__status");
 const button = form.querySelector('button[type="submit"]');
 
@@ -90,3 +92,5 @@ form.addEventListener("submit", async (e) => {
 });
 
 form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
+
+}

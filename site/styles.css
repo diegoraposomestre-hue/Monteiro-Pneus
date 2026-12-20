@@ -190,3 +190,31 @@ address { font-style: normal; }
 .contact__list li.contact__hours { grid-column: 1 / -1; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+/* Várias páginas */
+.nav a[aria-current="page"]:not(.btn) { color: var(--accent-dark); box-shadow: inset 0 -3px 0 var(--accent); }
+.nav a.btn[aria-current="page"] { background: var(--accent-dark); }
+.page-head { background: radial-gradient(circle at 85% 20%, #2c3038 0, var(--ink) 65%); color: #d5d8dc; padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.page-head h1 { color: #fff; margin-bottom: .4em; }
+.page-head .lead { margin-bottom: .6em; }
+.page-head .lead a { color: var(--accent); }
+.section--page { padding-block: clamp(3rem, 7vw, 5.5rem); min-height: 60vh; }
+.container--narrow { width: min(760px, 100% - 2.5rem); }
+.split--center { align-items: center; }
+.card--link { display: block; text-decoration: none; color: inherit; }
+.cards--home { grid-template-columns: repeat(4, 1fr); }
+.cta { background: var(--accent); color: var(--ink); padding: clamp(2rem, 5vw, 3rem) 0; }
+.cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.cta h2 { margin: 0 0 .2em; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.cta p { margin: 0; }
+.cta__btns { display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn--dark { background: var(--ink); color: #fff; }
+.btn--dark:hover { background: #000; }
+.btn--outline-dark { border-color: var(--ink); color: var(--ink); }
+.btn--outline-dark:hover { background: rgba(0,0,0,.08); }
+.split .photo img { aspect-ratio: 4 / 3; }
+@media (max-width: 1000px) { .cards--home { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cards--home { grid-template-columns: 1fr; } .cta__btns .btn { flex: 1; } }
+@media (max-width: 900px) { .nav a[aria-current="page"]:not(.btn) { box-shadow: none; } }
+.section--dark h1 { color: #fff; }
+.footer { border-top: 1px solid #2c3036; }
