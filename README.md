@@ -4,7 +4,7 @@ Este projeto tem duas partes:
 
 | Pasta | O que é |
 |---|---|
-| `site/` | O site da oficina, em várias páginas: `index.html` (início), `servicos.html`, `frotas.html`, `sobre.html`, `pedido.html` (formulário) e `contactos.html` (com mapa). HTML/CSS/JS simples, sem nada para instalar. |
+| `docs/` | O site da oficina, em várias páginas: `index.html` (início), `servicos.html`, `frotas.html`, `sobre.html`, `pedido.html` (formulário) e `contactos.html` (com mapa). HTML/CSS/JS simples, sem nada para instalar. |
 | `notificacoes/` | Um pequeno serviço (Cloudflare Worker, gratuito) que envia **notificações para o telemóvel via Telegram** sempre que chega um pedido pelo site **ou um email**, com um resumo e os botões **✅ Aceitar serviço** / **❌ Recusar**. |
 
 ## Como funciona
@@ -30,22 +30,22 @@ vários funcionários podem receber os mesmos pedidos (quando um aceita, todos v
 ## 1. Personalizar o site
 
 Já preenchido com os dados do Google Maps: telemóvel **916 379 324**, morada **Estr. São Paulo, 2680-029 Loures**,
-serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`site/img/oficina-entrada.jpg`).
+serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`docs/img/oficina-entrada.jpg`).
 
-Ainda por confirmar (nos ficheiros `.html` de `site/`):
+Ainda por confirmar (nos ficheiros `.html` de `docs/`):
 
 - Hora de fecho (está 9h00–18h00) e se abre ao sábado
-- Email (`geral@monteiropneus.pt` é um exemplo — também em `site/script.js`)
+- Email (`geral@monteiropneus.pt` é um exemplo — também em `docs/script.js`)
 - Se o 916 379 324 tem WhatsApp, e o NIF no rodapé
 - Telefone fixo, se existir
 
-**Mais fotos:** pôr os ficheiros em `site/img/` e trocar/acrescentar o `<img src="img/...">` na página `sobre.html`.
+**Mais fotos:** pôr os ficheiros em `docs/img/` e trocar/acrescentar o `<img src="img/...">` na página `sobre.html`.
 
-Para ver o site basta abrir `site/index.html` no browser.
+Para ver o site basta abrir `docs/index.html` no browser.
 
-> O cabeçalho (menu) e o rodapé repetem-se em cada página. Se mudar o telemóvel ou a morada, use "Procurar e substituir" em todos os ficheiros `.html` da pasta `site/`.
+> O cabeçalho (menu) e o rodapé repetem-se em cada página. Se mudar o telemóvel ou a morada, use "Procurar e substituir" em todos os ficheiros `.html` da pasta `docs/`.
 
-**Publicar o site (grátis):** Cloudflare Pages, Netlify ou GitHub Pages — basta enviar a pasta `site/`.
+**Publicar o site (grátis):** GitHub Pages (Settings → Pages → Branch → pasta `/docs`), Cloudflare Pages ou Netlify.
 Enquanto o serviço de notificações não estiver configurado, o formulário abre o programa de email do cliente.
 
 ## 2. Criar o bot do Telegram (5 min)
@@ -81,7 +81,7 @@ O `deploy` mostra o endereço do serviço, ex.: `https://monteiro-notificacoes.S
 5. No Telegram, cada pessoa que deve receber pedidos abre o bot e envia `/id`. O bot responde com um número.
 6. Colocar esses números em `TELEGRAM_CHAT_IDS` no `wrangler.toml` (separados por vírgula) e voltar a fazer `npx wrangler deploy`.
    - Dica: também pode criar um **grupo** do Telegram com a equipa, adicionar o bot e enviar `/id` no grupo.
-7. Em `site/script.js` preencher `ENDPOINT_PEDIDOS` com `https://monteiro-notificacoes.SEU-NOME.workers.dev/api/pedido`
+7. Em `docs/script.js` preencher `ENDPOINT_PEDIDOS` com `https://monteiro-notificacoes.SEU-NOME.workers.dev/api/pedido`
    e em `wrangler.toml` pôr o endereço do site em `SITE_URL`.
 
 Pronto: os pedidos do site já chegam ao telemóvel. 🎉
