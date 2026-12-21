@@ -6,33 +6,6 @@ const ENDPOINT_PEDIDOS = "";
 // Enquanto não houver serviço de notificações, o pedido é enviado por WhatsApp.
 const WHATSAPP = "351916379324";
 
-const ano = document.getElementById("ano");
-if (ano) ano.textContent = new Date().getFullYear();
-
-// Menu móvel
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.getElementById("menu");
-if (toggle && nav) {
-  const fechar = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
-  toggle.addEventListener("click", () => {
-    const aberto = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(aberto));
-  });
-  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", fechar));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
-}
-
-// Aparecer ao fazer scroll
-const alvos = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const obs = new IntersectionObserver((entradas) => {
-    entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); obs.unobserve(en.target); } });
-  }, { threshold: 0.12 });
-  alvos.forEach((el) => obs.observe(el));
-} else {
-  alvos.forEach((el) => el.classList.add("in"));
-}
-
 // Formulário de pedido
 const form = document.getElementById("form-pedido");
 if (form) {

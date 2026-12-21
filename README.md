@@ -4,7 +4,7 @@ Este projeto tem duas partes:
 
 | Pasta | O que é |
 |---|---|
-| `docs/` | O site da oficina, em várias páginas: `index.html` (início), `servicos.html`, `frotas.html`, `sobre.html`, `pedido.html` (formulário) e `contactos.html` (com mapa). HTML/CSS/JS simples, sem nada para instalar. |
+| `docs/` | O site da oficina, em várias páginas: `index.html` (início), `servicos.html`, `sobre.html`, `pedido.html` (formulário) e `contactos.html` (com mapa). HTML/CSS/JS simples, sem nada para instalar. |
 | `notificacoes/` | Um pequeno serviço (Cloudflare Worker, gratuito) que envia **notificações para o telemóvel via Telegram** sempre que chega um pedido pelo site **ou um email**, com um resumo e os botões **✅ Aceitar serviço** / **❌ Recusar**. |
 
 ## Como funciona
@@ -34,7 +34,7 @@ serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`docs/img/
 
 Só se escreveu o que é certo. **Por confirmar com a oficina** (nos ficheiros `.html` de `docs/`):
 
-- Hora de fecho (está 9h00–18h00) e se abrem ao sábado
+- Horário completo (o site só diz que abrem às 9h00 nos dias úteis)
 - Se o 916 379 324 tem WhatsApp (o formulário usa-o enquanto não houver o serviço de notificações)
 - Lista de serviços e de veículos atendidos
 - Email e NIF da empresa (não aparecem no site: acrescentar em `contactos.html` e no rodapé quando existirem)
