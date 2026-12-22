@@ -81,18 +81,6 @@ if (form) {
   });
 }
 
-// O mapa da Google só carrega quando a pessoa pede (até lá não há cookies)
-const mapa = document.querySelector("[data-mapa]");
-if (mapa) {
-  mapa.querySelector("button").addEventListener("click", () => {
-    const quadro = document.createElement("iframe");
-    quadro.className = "mapa";
-    quadro.title = "Mapa da oficina";
-    quadro.src = mapa.dataset.mapa;
-    mapa.replaceWith(quadro);
-  });
-}
-
 // Instalar no telemóvel
 const instalar = document.querySelector(".instalar");
 const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
