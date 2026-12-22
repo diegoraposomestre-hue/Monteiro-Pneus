@@ -36,8 +36,7 @@ Só se escreveu o que é certo. **Por confirmar com a oficina** (nos ficheiros `
 
 - Horário completo (o site só diz que abrem às 9h00 nos dias úteis)
 - Se o 916 379 324 tem WhatsApp (o formulário usa-o enquanto não houver o serviço de notificações)
-- Lista de serviços e de veículos atendidos
-- Email e NIF da empresa (não aparecem no site: acrescentar em `contactos.html` e no rodapé quando existirem)
+- NIF da empresa (não aparece no site)
 - Texto da `privacidade.html`: pedir a uma pessoa responsável que o reveja
 
 **Mais fotos:** pôr os ficheiros em `docs/img/` e trocar/acrescentar o `<img src="img/...">` nas páginas `index.html` e `sobre.html`.
@@ -88,6 +87,8 @@ O `deploy` mostra o endereço do serviço, ex.: `https://monteiro-notificacoes.S
 Pronto: os pedidos do site já chegam ao telemóvel. 🎉
 
 ## 4. (Opcional) Notificação também para os emails recebidos
+
+> O email da oficina é um Gmail (`geral.pneusmonteiro@gmail.com`). Os passos abaixo só servem com um domínio próprio.
 
 Requer que o domínio do site (ex.: `monteiropneus.pt`) esteja na Cloudflare.
 
