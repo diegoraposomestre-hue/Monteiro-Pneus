@@ -3,7 +3,7 @@
 // "https://monteiro-notificacoes.SEU-NOME.workers.dev/api/pedido"
 const ENDPOINT_PEDIDOS = "";
 
-// Enquanto não houver serviço de notificações, o pedido é enviado por WhatsApp.
+// Com ENDPOINT_PEDIDOS vazio, o pedido é enviado por WhatsApp para este número.
 const WHATSAPP = "351916379324";
 
 // Formulário de pedido
@@ -11,6 +11,7 @@ const form = document.getElementById("form-pedido");
 if (form) {
   const estado = form.querySelector(".form__status");
   const botao = form.querySelector('button[type="submit"]');
+  const textoBotao = botao.textContent;
   const dataInput = form.querySelector('input[name="data"]');
   if (dataInput) dataInput.min = new Date().toISOString().slice(0, 10);
 
@@ -38,7 +39,7 @@ if (form) {
 
     if (!ENDPOINT_PEDIDOS) {
       const linhas = [
-        "Pedido de serviço",
+        "Olá! Pedido de serviço pelo site:",
         `Nome: ${dados.nome}` + (dados.empresa ? ` (${dados.empresa})` : ""),
         `Telemóvel: ${dados.telefone}`,
         dados.email && `Email: ${dados.email}`,
@@ -47,8 +48,14 @@ if (form) {
         dados.data && `Data preferida: ${dados.data}`,
         `Mensagem: ${dados.mensagem}`,
       ].filter(Boolean);
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
-      mostrar("A abrir o WhatsApp para enviar o pedido. Se preferir, ligue para 916 379 324.");
+      const link = document.createElement("a");
+      link.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "carregue aqui.";
+      mostrar("Falta mandar a mensagem no WhatsApp. Se não abriu, ");
+      estado.append(link);
+      link.click();
       return;
     }
 
@@ -69,7 +76,7 @@ if (form) {
       mostrar("Não foi possível enviar. Por favor ligue para 916 379 324.", "err");
     } finally {
       botao.disabled = false;
-      botao.textContent = "Enviar pedido";
+      botao.textContent = textoBotao;
     }
   });
 }

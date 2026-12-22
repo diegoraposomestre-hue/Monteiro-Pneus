@@ -32,11 +32,11 @@ vários funcionários podem receber os mesmos pedidos (quando um aceita, todos v
 Já preenchido com os dados do Google Maps: telemóvel **916 379 324**, morada **Estr. São Paulo, 2680-029 Loures**,
 serviços, assistência 24h, avaliação 5,0 ★ e a foto da entrada (`docs/img/oficina-entrada.jpg`).
 
-Só se escreveu o que é certo. **Por confirmar com a oficina** (nos ficheiros `.html` de `docs/`):
+A oficina confirmou horário, NIF, email, serviços e WhatsApp. **Os pedidos do site chegam por WhatsApp**, por isso a pasta
+`notificacoes/` (Telegram) é opcional e não está em uso.
 
-- Horário completo (o site só diz que abrem às 9h00 nos dias úteis)
-- Se o 916 379 324 tem WhatsApp (o formulário usa-o enquanto não houver o serviço de notificações)
-- NIF da empresa (não aparece no site)
+Por fazer:
+
 - Texto da `privacidade.html`: pedir a uma pessoa responsável que o reveja
 
 **Mais fotos:** pôr os ficheiros em `docs/img/` e trocar/acrescentar o `<img src="img/...">` nas páginas `index.html` e `sobre.html`.
@@ -46,7 +46,7 @@ Para ver o site basta abrir `docs/index.html` no browser.
 > O cabeçalho (menu) e o rodapé repetem-se em cada página. Se mudar o telemóvel ou a morada, use "Procurar e substituir" em todos os ficheiros `.html` da pasta `docs/`.
 
 **Publicar o site (grátis):** GitHub Pages (Settings → Pages → Branch → pasta `/docs`), Cloudflare Pages ou Netlify.
-Enquanto o serviço de notificações não estiver configurado, o formulário abre o programa de email do cliente.
+Enquanto `ENDPOINT_PEDIDOS` estiver vazio em `docs/script.js`, o formulário abre o WhatsApp com o pedido já escrito.
 
 ## 2. Criar o bot do Telegram (5 min)
 
