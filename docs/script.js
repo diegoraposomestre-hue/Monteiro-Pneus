@@ -80,3 +80,36 @@ if (form) {
     }
   });
 }
+
+// Instalar no telemóvel
+const instalar = document.querySelector(".instalar");
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const telemovel = iphone || /Android/.test(navigator.userAgent);
+const jaInstalado =
+  navigator.standalone === true ||
+  matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+
+if (instalar && telemovel && !jaInstalado) {
+  const ajuda = instalar.querySelector(".instalar__ajuda");
+  let convite = null;
+  instalar.hidden = false;
+
+  // O Chrome avisa quando pode mostrar a janela de instalação.
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    convite = e;
+  });
+  window.addEventListener("appinstalled", () => (instalar.hidden = true));
+
+  instalar.querySelector("button").addEventListener("click", async () => {
+    if (convite) {
+      const c = convite;
+      convite = null; // só pode ser usado uma vez
+      await c.prompt();
+      return;
+    }
+    ajuda.textContent = iphone
+      ? "Abra esta página no Safari, toque em Partilhar e escolha «Adicionar ao ecrã principal»."
+      : "Abra esta página no Chrome, toque nos três pontinhos e escolha «Adicionar ao ecrã principal» ou «Instalar».";
+  });
+}

@@ -67,6 +67,12 @@ input, select, textarea { display: block; width: 100%; margin-top: .3rem; min-he
 .is-sent .form__ok { display: block; grid-column: 1 / -1; }
 .hp { position: absolute; left: -9999px; }
 
+/* Só aparece em telemóveis onde o site ainda não está instalado */
+.instalar { max-width: 1000px; margin: 0 auto; padding: 1.8rem 1.1rem; }
+.instalar p { margin: 0 0 .9rem; }
+.instalar .instalar__ajuda { margin: .9rem 0 0; font-weight: 600; }
+.instalar__ajuda:empty, .instalar[hidden] { display: none; }
+
 footer { background: var(--preto); color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding: 2rem clamp(1.1rem, 5vw, 5rem) calc(2rem + env(safe-area-inset-bottom, 0px)); }
 footer p { margin: 0; line-height: 1.8; }
 
