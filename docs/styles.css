@@ -35,6 +35,12 @@ img { display: block; max-width: 100%; height: auto; }
 .btn:hover { background: #000; text-decoration: underline; }
 .btn:disabled { opacity: .6; }
 
+/* Faixa amarela com o título, nas páginas interiores */
+.faixa { background: var(--ambar); padding: 0 1.1rem; }
+.faixa h1 { max-width: calc(1000px - 2.2rem); margin: 0 auto; padding: clamp(1.9rem, 4.5vw, 3.4rem) 190px clamp(1.9rem, 4.5vw, 3.4rem) 0; background: url(img/piso.svg) right top / 160px auto repeat-y; }
+.faixa + .wrap { padding-top: clamp(2rem, 4vw, 3rem); }
+.faixa + .wrap > .num:first-child { margin-top: 0; }
+
 .wrap { max-width: 1000px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.1rem; }
 .wrap + .wrap { padding-top: 0; }
 .lista { margin: 0 0 3rem; border-top: 2px solid var(--preto); }
@@ -78,5 +84,6 @@ footer p { margin: 0; line-height: 1.8; }
   .logo img { width: 180px; }
 }
 @media (max-width: 600px) {
+  .faixa h1 { padding-right: 105px; background-size: 92px auto; }
   .lista div, form { grid-template-columns: 1fr; }
 }
